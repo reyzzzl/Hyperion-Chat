@@ -1,6 +1,7 @@
 # Hyperion PQC
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Status-Beta-red.svg" alt="Status Beta">
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg" alt="License GPL-3.0">
   <img src="https://img.shields.io/badge/Crypto-Kyber--512%20%7C%20ML--KEM-orange" alt="Crypto Kyber-512">
   <img src="https://img.shields.io/badge/Network-Tor%20Onion%20Routing-purple" alt="Tor Network">
@@ -82,58 +83,75 @@ tor --ControlPort 9051
 
 ```
 *Tor Browser also works — it runs a local SOCKS5 proxy on port 9150 with a control port on 9151.*
-## 💻 Usage
-Run the application:
+## 💻 How to Use (Step-by-Step)
+Using Hyperion is straightforward. Here is a step-by-step walkthrough from the perspective of two users: **Alice (hosting the node)** and **Bob (connecting to the peer)**.
+### 1. Initial Preparation (One-Time Setup)
+Before starting, both Alice and Bob must ensure all dependencies are installed and then launch the application:
 ```bash
 python main.py
 
 ```
- 1. **First Run:** You'll be asked to set a password for your identity key. This password protects your Ed25519 private key on disk. **Don't lose it** — there's no recovery mechanism by design.
- 2. **Hosting a Node:** Click **"Host Node"**. Hyperion will generate Kyber-512 keys, attempt to create a Tor hidden service, and display your .onion address (or local IP if Tor isn't available). Share this address with your peer.
- 3. **Connecting:** Click **"Connect Peer"** and paste the address you received. The PQC handshake happens automatically.
-### ⌨️ In-Chat Commands
- * /fingerprint : Shows your identity fingerprint and your peer's fingerprint. Compare these out-of-band (voice call, in person) to verify your peer.
- * /rekey : Manually rotates the ratchet root key for an extra layer of session separation.
- * /quit : Closes the connection and exits safely.
- * Ctrl+Shift+X *(Panic Button)* : Wipes the shared secret and ratchet keys from memory, clears chat history, closes the connection, and exits after 3 seconds.
+ * **Set Password:** On the very first run, both users will be prompted to set a new password. This password locks and protects your cryptographic *identity key* on your local disk. **Do not forget it**, as it will be required every time the app opens—there is no password recovery mechanism by design.
+ * **Get Fingerprint:** Once inside, each user receives a unique 16-character string called a **Fingerprint**, which permanently represents their cryptographic identity.
+### 2. Establishing the Connection: Alice & Bob
+ * **Alice's Steps:** Alice clicks the **"Host Node"** button. The application automatically generates Kyber-512 keys and attempts to instantiate a local *Tor hidden service*.
+   * If Tor is active, Alice will get a unique .onion address.
+   * If Tor is unavailable, Alice will get a local IP address (e.g., 192.168.1.5:9999).
+   * This address is automatically copied to her *clipboard*. Alice shares it with Bob using any preferred communication medium (WhatsApp, Signal, Email, etc.). **Note:** Sharing this address over open networks is entirely safe; it only tells Bob where to connect and does not compromise the security of the actual chat.
+ * **Bob's Steps:** Upon receiving the address from Alice, Bob clicks **"Connect Peer"**, pastes the address, and presses **Enter**.
+ * **Automatic Handshake:** Within seconds, a PQC-powered handshake executes in the background: exchanging Kyber keys, verifying Ed25519 identity signatures, and initializing the Double Ratchet. When successful, the interface status will change to **"SECURE CHANNEL ESTABLISHED"**.
+### 3. Identity Verification (Crucial Step!)
+This is the most critical part of the process and is often ignored. To ensure that an adversary isn't intercepting the communication channel (**Man-in-the-Middle Attack**), follow this verification process immediately after connecting:
+ 1. Type the /fingerprint command in the chat bar.
+ 2. The app will display your own fingerprint alongside your peer's fingerprint.
+ 3. Perform **Out-of-Band Verification**: Compare these strings using a completely different communication channel (e.g., a voice call, or reading it out loud in person). If Alice reads her fingerprint and it perfectly matches what Bob sees on his screen for his peer, the session is 100% secure and authentic. (This functions exactly like the "Safety Number" system in Signal or WhatsApp).
+### 4. During the Active Chat Session
+Once the secure channel is active, it behaves like a standard messaging layout:
+ * **Send Messages & Files:** Type text and press Enter to send encrypted messages. To send a file, click the **"Send File"** button and select the document from the dialog box.
+ * **Continuous Key Rotation:** Every single message sent uses a brand new encryption key derived through the *Double Ratchet* mechanism—completely automated in the background.
+ * **Manual Rekeying:** If your chat session goes on for a long time and you want an extra layer of structural separation, type /rekey to rotate the root keys manually.
+ * **Panic Button:** If an emergency arises and you need to clear your footprint instantly, press the **"Panic"** button in the UI or use the Ctrl+Shift+X shortcut. The app will immediately wipe all active cryptographic keys and conversation logs from the RAM, terminating the process automatically within 3 seconds.
+## 🛑 Important Limitations
+Before expecting a commercial user experience like WhatsApp or Signal, please review these specific research-oriented design boundaries:
+ * **Single Connection Only:** The system only supports 1-on-1 direct peer connections. Simultaneous multi-peer chats or group infrastructures are not supported.
+ * **Non-Persistent Connections:** Sessional integrity is temporary. If either user closes the application, the session is completely terminated. Because this is a pure peer-to-peer (P2P) architecture with no central servers, chat history is never queued or saved externally. Reconnecting requires running a brand-new handshake from scratch.
 ## 🛡️ Threat Model
-Hyperion is honest about what it does and doesn't protect against.
-### What Hyperion Protects Against:
- * **Passive Network Surveillance:** Someone recording your traffic cannot read it.
- * **IP Address Correlation:** Neither party learns the other's real IP address when routing through Tor.
- * **Future Quantum Attacks:** Intercepted and recorded traffic remains secure against future quantum decryption via Kyber-512.
- * **Past Session Compromise:** Perfect Forward Secrecy ensures old messages stay encrypted even if today's keys are leaked.
-### What Hyperion Does NOT Protect Against:
- * **Endpoint Compromise:** An adversary who has already compromised your device at the OS/kernel level.
- * **Advanced Metadata Analysis:** Timing analysis, message frequency, and connection duration patterns.
- * **Unverified Fingerprints:** If you don't check fingerprints out-of-band, you are vulnerable to active MitM during the initial setup.
- * **Memory Forensics:** Python doesn't guarantee secure memory scrubbing. The panic button makes a best-effort attempt, but state remnants might exist in RAM.
-> ⚠️ **Tor Caveat:** Global adversaries capable of observing both ends of the Tor circuit can potentially correlate traffic timing. For nation-state threats, software alone is never a complete solution.
+Hyperion is honest about what it does and does not protect against.
+### What is Protected:
+ * **Passive Network Surveillance:** Adversaries capturing raw network packets cannot read the encrypted contents.
+ * **IP Address Correlation:** Passing data through Tor hidden circuits masks the true IP addresses of both hosts from each other and outsiders.
+ * **Future Quantum Attacks:** Intercepted session data remains secure against retro-active quantum decryption due to the underlying Kyber-512 architecture.
+ * **Past Session Compromise:** *Perfect Forward Secrecy* prevents an adversary from decrypting past logged chats even if current sessional keys are leaked later.
+### What is NOT Protected:
+ * **Endpoint Compromise:** An operating system or kernel that has already been infected with an active infostealer or malware payload.
+ * **Advanced Metadata Analysis:** High-level timing analysis, message frequency mapping, and connection duration modeling.
+ * **Unverified Fingerprints:** Skipping manual fingerprint verification leaves the session open to active Man-in-the-Middle key-swapping schemes.
+ * **Memory Forensics:** Python does not natively guarantee immediate *RAM scrubbing*. The panic button makes a best-effort attempt to clear runtime arrays, but artifacts might still be retrievable via forensic hardware extraction immediately after termination.
+> ⚠️ **Tor Caveat:** Global adversaries capable of observing both ends of a Tor circuit can potentially map traffic profiles using timing correlations. For nation-state level threats, software alone is never a standalone solution.
 > 
-## 🛑 Limitations & Known Issues
- * **Symmetric-Only Ratchet:** The current Double Ratchet implementation does not include the Diffie-Hellman ratchet component for break-in recovery. If an attacker compromises a chain key, they can decrypt future messages until a manual /rekey is triggered.
- * **Framing Protocol:** Uses simple delimiter-based framing (||END||) instead of a length-prefixed binary protocol.
- * **Single Connection:** Only supports 1-on-1 direct connections. Multi-peer architecture is not implemented.
- * **Non-Audited:** This is research software and has **not** been audited by a professional third party.
+## 🚨 Disclaimer & Project Status
+> ⚠️ **CRITICAL:** The Hyperion project is currently in its **Beta Phase** and is strictly meant for research and educational purposes. The codebase **has not been audited by an independent, professional third-party firm**.
+> 
+Cryptographic engineering is highly fragile—the minor misconfiguration of an implementation vector can break theoretical safety. Do not rely on this project as your primary means of defense if your life, safety, or high-risk operational security depends on it. If you are in a vulnerable situation, utilize battle-tested tools and consult trusted frameworks like the EFF's Surveillance Self-Defense Guide.
+### 🐛 Bug Reporting & Feedback
+We actively look for code reviews, feedback, and structural critiques from peer developers and security researchers to refine the implementation. If you catch a bug, structural glitch, or a technical flaw:
+ * **Functional/UI Bugs:** Please open a new *Issue* in this repository outlining the detailed steps to reproduce, environmental logs, and error traces so we can isolate the bug.
+ * **Cryptographic Vulnerabilities:** If you discover a theoretical flaw or implementation issue regarding the math/crypto layers, please initiate an open discussion thread within the *Issues* tab first so it can be publicly vetted before submitting a *Pull Request*.
 ## 🤝 Contributing
-Pull requests are welcome. **If you find a cryptographic flaw, please open an issue describing the theory rather than a direct PR** — security bugs deserve an open discussion before a fix is merged publicly.
-**High-priority areas:**
- * Implementing the full DH ratchet layer.
- * Migrating to a proper binary framing protocol.
- * Mobile platform porting.
- * Third-party cryptographic auditing.
+Contributions are highly welcome. High-priority improvement paths currently include:
+ * Completing a full *Diffie-Hellman ratchet* implementation to allow post-compromise break-in recovery.
+ * Migrating data packets from basic string delimiters (||END||) to a structured *binary framing protocol*.
+ * Porting core application structures to mobile ecosystems (Android/iOS).
 ## 📚 References & Further Reading
- * NIST FIPS 203 — ML-KEM Standard
- * Open Quantum Safe Project
- * The Signal Protocol Specs
- * RFC 5869 — HKDF Specification
- * The Tor Project Documentation
- * *A Graduate Course in Applied Cryptography* — Boneh & Shoup
- * *An Intensive Introduction to Cryptography* — Boaz Barak
+These resources serve as the architectural foundation for Hyperion:
+ * NIST FIPS 203 — ML-KEM Standard : Official NIST standardization parameters for CRYSTALS-Kyber.
+ * Open Quantum Safe (OQS) Project : Main repository and ecosystem for the underlying liboqs bindings.
+ * The Signal Protocol Specifications : The foundational reference documentation for the *Double Ratchet* algorithm.
+ * RFC 5869 — HKDF Specification : Standard specifications for HMAC-based Extract-and-Expand Key Derivation Functions.
+ * The Tor Project Documentation : Technical setup and rules regarding *Onion Hidden Services*.
+ * A Graduate Course in Applied Cryptography : A comprehensive free textbook by Dan Boneh & Victor Shoup detailing cryptographic primitives.
 ## 📝 License
 Distributed under the **GNU General Public License v3.0**. See LICENSE for the full text. You can copy, modify, and distribute this software, provided you keep it open-source under the same license.
-## 🚨 Disclaimer
-This software is provided strictly for educational and research purposes. Cryptographic engineering is notoriously easy to break and hard to get right. Do not rely on this project as your sole line of defense in life-or-death situations. If your safety depends on secure communications, utilize seasoned platforms and consult resources like the **EFF's Surveillance Self-Defense Guide**.
 ```
 
 ```
