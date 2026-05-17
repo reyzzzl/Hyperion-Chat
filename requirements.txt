@@ -1,0 +1,22 @@
+# Hyperion PQC - Requirements
+# Install with: pip install -r requirements.txt
+#
+# Note: liboqs-python wraps a C library and may require
+# build tools on some platforms (gcc, cmake).
+# See: https://github.com/open-quantum-safe/liboqs-python
+
+# Post-Quantum Cryptography (CRYSTALS-Kyber / ML-KEM)
+liboqs-python
+
+# Classical cryptography primitives
+# (AES-256-GCM, Ed25519, HKDF, Scrypt)
+cryptography>=41.0.0
+
+# GUI framework
+customtkinter>=5.2.0
+
+# SOCKS5 proxy support for Tor connections
+pysocks>=1.7.1
+
+# Tor control port interface (hidden service creation)
+stem>=1.8.0
