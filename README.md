@@ -1,4 +1,4 @@
-# Hyperion PQC
+<h1 align="center">Hyperion PQC</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Beta-red.svg" alt="Status Beta">
