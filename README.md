@@ -135,7 +135,7 @@ Hyperion is honest about what it does and does not protect against.
 > ⚠️ **Tor Caveat:** Global adversaries capable of observing both ends of a Tor circuit can potentially map traffic profiles using timing correlations. For nation-state level threats, software alone is never a standalone solution.
 > 
 ## 🚨 Disclaimer & Project Status
-> ⚠️ **CRITICAL:** The Hyperion project is currently in its **Beta Phase** and is strictly meant for research and educational purposes. The codebase **has not been audited by an independent, professional third-party firm**.
+> ** The Hyperion project is currently in its **Beta Phase** and is strictly meant for research and educational purposes. The codebase **has not been audited by an independent, professional third-party firm**.
 > 
 Cryptographic engineering is highly fragile—the minor misconfiguration of an implementation vector can break theoretical safety. Do not rely on this project as your primary means of defense if your life, safety, or high-risk operational security depends on it. If you are in a vulnerable situation, utilize battle-tested tools and consult trusted frameworks like the EFF's Surveillance Self-Defense Guide.
 ### 🐛 Bug Reporting & Feedback
@@ -148,12 +148,14 @@ Contributions are highly welcome. High-priority improvement paths currently incl
  * Migrating data packets from basic string delimiters (||END||) to a structured *binary framing protocol*.
  * Porting core application structures to mobile ecosystems (Android/iOS).
 ## 📚 References & Further Reading
+
 These resources serve as the architectural foundation for Hyperion:
- * NIST FIPS 203 — ML-KEM Standard
- * Open Quantum Safe (OQS) Project
- * The Signal Protocol Specifications
- * RFC 5869 — HKDF Specification
- * The Tor Project Documentation
- * A Graduate Course in Applied Cryptography
+
+* [NIST FIPS 203 — ML-KEM Standard](https://csrc.nist.gov/pubs/fips/203/ipd)
+* [Open Quantum Safe (OQS) Project](https://openquantumsafe.org/)
+* [The Signal Protocol Specifications](https://signal.org/docs/)
+* [RFC 5869 — HKDF Specification](https://datatracker.ietf.org/doc/html/rfc5869)
+* [The Tor Project Documentation](https://community.torproject.org/onion-services/)
+* [A Graduate Course in Applied Cryptography](https://toc.cryptobook.us/)
 ## 📝 License
 Distributed under the **GNU General Public License v3.0**. See LICENSE for the full text. You can copy, modify, and distribute this software, provided you keep it open-source under the same license.
