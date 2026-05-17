@@ -218,9 +218,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 
-# ==============================================================================
-# Hyperion PQC Custom Ignores
-# ==============================================================================
+
 # Identity key storage - DO NOT COMMIT THIS FILE UNDER ANY CIRCUMSTANCES
 hyperion_identity.json
 __pycache__/
