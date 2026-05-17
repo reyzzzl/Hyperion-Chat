@@ -1,12 +1,16 @@
-#              Hyperion PQC
+<h1 align="center">Hyperion PQC</h1>
 
-![Status Beta](https://img.shields.io/badge/Status-Beta-red.svg)
-![UI CustomTkinter](https://img.shields.io/badge/UI-CustomTkinter-blue.svg)
-![Crypto Kyber-512](https://img.shields.io/badge/Crypto-Kyber--512%20%7C%20ML--KEM-orange)
-![Tor Network](https://img.shields.io/badge/Network-Tor%20Onion%20Routing-purple)
-![Python Version](https://img.shields.io/badge/Python-3.9+-blue)
+<p align="center">
+  <img src="https://img.shields.io/badge/Status-Beta-red.svg" alt="Status Beta">
+  <img src="https://img.shields.io/badge/UI-CustomTkinter-blue.svg" alt="UI CustomTkinter">
+  <img src="https://img.shields.io/badge/Crypto-Kyber--512%20%7C%20ML--KEM-orange" alt="Crypto Kyber-512">
+  <img src="https://img.shields.io/badge/Network-Tor%20Onion%20Routing-purple" alt="Tor Network">
+  <img src="https://img.shields.io/badge/Python-3.9+-blue" alt="Python Version">
+</p>
 
-**Post-Quantum Encrypted Messenger — Built for the Open Internet**
+<p align="center">
+  <strong>Post-Quantum Encrypted Messenger — Built for the Open Internet</strong>
+</p>
 
 ---
 
@@ -57,20 +61,23 @@ Understanding what's protecting you matters. Here's the full stack and why each 
 
 ## 📥 Installation
 
-You'll need **Python 3.9** or later.
+You'll need **Python 3.9** or later. 
 
 ### 1. Install System Dependencies
 The critical dependency is `liboqs-python`, which wraps the native C library from the *Open Quantum Safe* project. Depending on your platform, you may need a build environment:
 
 * **Ubuntu/Debian:**
-```bash
-sudo apt install build-essential cmake tor
+  ```bash
+  sudo apt install build-essential cmake tor
 
 ```
 ### 2. Clone and Install Python Packages
 ```bash
+# Clone the repository
 git clone [https://github.com/yourusername/hyperion-pqc.git](https://github.com/yourusername/hyperion-pqc.git)
 cd hyperion-pqc
+
+# Install required modules
 pip install -r requirements.txt
 
 ```
@@ -131,7 +138,7 @@ Hyperion is honest about what it does and does not protect against.
 > ⚠️ **Tor Caveat:** Global adversaries capable of observing both ends of a Tor circuit can potentially map traffic profiles using timing correlations. For nation-state level threats, software alone is never a standalone solution.
 > 
 ## 🚨 Disclaimer & Project Status
-> ⚠️ **CRITICAL:** The Hyperion project is currently in its **Beta Phase** and is strictly meant for research and educational purposes. The codebase **has not been audited by an independent, professional third-party firm**.
+>** The Hyperion project is currently in its **Beta Phase** and is strictly meant for research and educational purposes. The codebase **has not been audited by an independent, professional third-party firm**.
 > 
 Cryptographic engineering is highly fragile—the minor misconfiguration of an implementation vector can break theoretical safety. Do not rely on this project as your primary means of defense if your life, safety, or high-risk operational security depends on it. If you are in a vulnerable situation, utilize battle-tested tools and consult trusted frameworks like the EFF's Surveillance Self-Defense Guide.
 ### 🐛 Bug Reporting & Feedback
@@ -144,13 +151,15 @@ Contributions are highly welcome. High-priority improvement paths currently incl
  * Migrating data packets from basic string delimiters (||END||) to a structured *binary framing protocol*.
  * Porting core application structures to mobile ecosystems (Android/iOS).
 ## 📚 References & Further Reading
+
 These resources serve as the architectural foundation for Hyperion:
- * NIST FIPS 203 — ML-KEM Standard
- * Open Quantum Safe (OQS) Project
- * The Signal Protocol Specifications
- * RFC 5869 — HKDF Specification
- * The Tor Project Documentation
- * A Graduate Course in Applied Cryptography
+
+* [NIST FIPS 203 — ML-KEM Standard](https://csrc.nist.gov/pubs/fips/203/ipd)
+* [Open Quantum Safe (OQS) Project](https://openquantumsafe.org/)
+* [The Signal Protocol Specifications](https://signal.org/docs/)
+* [RFC 5869 — HKDF Specification](https://datatracker.ietf.org/doc/html/rfc5869)
+* [The Tor Project Documentation](https://community.torproject.org/onion-services/)
+* [A Graduate Course in Applied Cryptography](https://toc.cryptobook.us/)
 ## 📝 License
 Distributed under the **GNU General Public License v3.0**. See LICENSE for the full text. You can copy, modify, and distribute this software, provided you keep it open-source under the same license.
 ```
