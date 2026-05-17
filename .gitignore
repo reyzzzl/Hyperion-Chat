@@ -223,4 +223,9 @@ __marimo__/
 # ==============================================================================
 # Identity key storage - DO NOT COMMIT THIS FILE UNDER ANY CIRCUMSTANCES
 hyperion_identity.json
+__pycache__/
+*.pyc
+dist/
+build/
+*.spec
 
