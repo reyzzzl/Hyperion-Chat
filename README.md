@@ -1,16 +1,12 @@
-<h1 align="center">Hyperion PQC</h1>
+#              Hyperion PQC
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Status-Beta-red.svg" alt="Status Beta">
-  <img src="https://img.shields.io/badge/UI-CustomTkinter-blue.svg" alt="UI CustomTkinter">
-  <img src="https://img.shields.io/badge/Crypto-Kyber--512%20%7C%20ML--KEM-orange" alt="Crypto Kyber-512">
-  <img src="https://img.shields.io/badge/Network-Tor%20Onion%20Routing-purple" alt="Tor Network">
-  <img src="https://img.shields.io/badge/Python-3.9+-blue" alt="Python Version">
-</p>
+![Status Beta](https://img.shields.io/badge/Status-Beta-red.svg)
+![UI CustomTkinter](https://img.shields.io/badge/UI-CustomTkinter-blue.svg)
+![Crypto Kyber-512](https://img.shields.io/badge/Crypto-Kyber--512%20%7C%20ML--KEM-orange)
+![Tor Network](https://img.shields.io/badge/Network-Tor%20Onion%20Routing-purple)
+![Python Version](https://img.shields.io/badge/Python-3.9+-blue)
 
-<p align="center">
-  <strong>Post-Quantum Encrypted Messenger — Built for the Open Internet</strong>
-</p>
+**Post-Quantum Encrypted Messenger — Built for the Open Internet**
 
 ---
 
@@ -73,11 +69,8 @@ sudo apt install build-essential cmake tor
 ```
 ### 2. Clone and Install Python Packages
 ```bash
-# Clone the repository
 git clone [https://github.com/yourusername/hyperion-pqc.git](https://github.com/yourusername/hyperion-pqc.git)
 cd hyperion-pqc
-
-# Install required modules
 pip install -r requirements.txt
 
 ```
