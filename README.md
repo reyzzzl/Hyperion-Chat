@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Beta-red.svg" alt="Status Beta">
-  <img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg" alt="License GPL-3.0">
+  <img src="https://img.shields.io/badge/UI-CustomTkinter-blue.svg" alt="UI CustomTkinter">
   <img src="https://img.shields.io/badge/Crypto-Kyber--512%20%7C%20ML--KEM-orange" alt="Crypto Kyber-512">
   <img src="https://img.shields.io/badge/Network-Tor%20Onion%20Routing-purple" alt="Tor Network">
   <img src="https://img.shields.io/badge/Python-3.9+-blue" alt="Python Version">
@@ -34,6 +34,7 @@ This project is a small answer to that problem. Not the only answer, and not a p
 
 ## 🚀 Features
 
+* **Modern CustomTkinter GUI:** A dark-themed graphical interface with real-time connection status, integrated secure text inputs, interactive modal dialogs, and a dedicated live System Log.
 * **Kyber-512 Post-Quantum Key Exchange:** The core of the handshake. Kyber (now standardized as *ML-KEM* by NIST in FIPS 203) is designed to resist attacks from both classical and quantum computers. This means conversations started today stay private even if a sufficiently powerful quantum computer exists in 10 years and someone recorded your traffic.
 * **Double Ratchet with Perfect Forward Secrecy:** Every single message uses a different encryption key. Even if an attacker somehow got the key for message 47, they can't decrypt message 46 or message 48. Signal uses the same approach. Each key is derived, used once, then discarded.
 * **Ed25519 Identity Verification:** Gives each user a persistent cryptographic identity. You can verify that the person you're talking to today is the same person you talked to yesterday by comparing fingerprints — a short 16-character string derived from their public key.
@@ -62,55 +63,62 @@ Understanding what's protecting you matters. Here's the full stack and why each 
 
 You'll need **Python 3.9** or later. 
 
-The tricky dependency is `liboqs-python`, which wraps the C library from the *Open Quantum Safe* project. It has a native component, so a simple pip install is usually enough on most platforms but may require a C compiler on some systems.
+### 1. Install System Dependencies
+The critical dependency is `liboqs-python`, which wraps the native C library from the *Open Quantum Safe* project. Depending on your platform, you may need a build environment:
 
+* **Ubuntu/Debian:**
+  ```bash
+  sudo apt install build-essential cmake tor
+
+```
+### 2. Clone and Install Python Packages
 ```bash
 # Clone the repository
 git clone [https://github.com/yourusername/hyperion-pqc.git](https://github.com/yourusername/hyperion-pqc.git)
 cd hyperion-pqc
 
-# Install dependencies
+# Install required modules
 pip install -r requirements.txt
 
 ```
-> 💡 **Note:** If liboqs-python fails to install, check the OQS Python documentation for platform-specific instructions. On Ubuntu/Debian you may need build-essential and cmake first.
-> 
-### Tor Setup (Optional)
-For Tor support, install Tor separately and run it with the control port enabled:
+### 3. Tor Configuration (Optional for Onion Mode)
+For Tor support, ensure Tor is running locally on your machine with the control port enabled:
 ```bash
-# Example for Linux
 tor --ControlPort 9051
 
 ```
-*Tor Browser also works — it runs a local SOCKS5 proxy on port 9150 with a control port on 9151.*
-## 💻 How to Use (Step-by-Step)
-Using Hyperion is straightforward. Here is a step-by-step walkthrough from the perspective of two users: **Alice (hosting the node)** and **Bob (connecting to the peer)**.
-### 1. Initial Preparation (One-Time Setup)
-Before starting, both Alice and Bob must ensure all dependencies are installed and then launch the application:
+*Tor Browser also works natively — it opens a local SOCKS5 proxy on port 9150 with a control port on 9151, which Hyperion will attempt to find automatically.*
+## 💻 How to Use (Step-by-Step GUI Guide)
+Hyperion operates entirely via a graphical user interface. Follow these steps to initialize identities, set up nodes, and establish secure links.
+### 1. Initial Preparation & Identity Unlock
+Launch the application from the terminal window:
 ```bash
-python main.py
+python hyperion_pqc_final.py
 
 ```
- * **Set Password:** On the very first run, both users will be prompted to set a new password. This password locks and protects your cryptographic *identity key* on your local disk. **Do not forget it**, as it will be required every time the app opens—there is no password recovery mechanism by design.
- * **Get Fingerprint:** Once inside, each user receives a unique 16-character string called a **Fingerprint**, which permanently represents their cryptographic identity.
-### 2. Establishing the Connection: Alice & Bob
- * **Alice's Steps:** Alice clicks the **"Host Node"** button. The application automatically generates Kyber-512 keys and attempts to instantiate a local *Tor hidden service*.
-   * If Tor is active, Alice will get a unique .onion address.
-   * If Tor is unavailable, Alice will get a local IP address (e.g., 192.168.1.5:9999).
-   * This address is automatically copied to her *clipboard*. Alice shares it with Bob using any preferred communication medium (WhatsApp, Signal, Email, etc.). **Note:** Sharing this address over open networks is entirely safe; it only tells Bob where to connect and does not compromise the security of the actual chat.
- * **Bob's Steps:** Upon receiving the address from Alice, Bob clicks **"Connect Peer"**, pastes the address, and presses **Enter**.
- * **Automatic Handshake:** Within seconds, a PQC-powered handshake executes in the background: exchanging Kyber keys, verifying Ed25519 identity signatures, and initializing the Double Ratchet. When successful, the interface status will change to **"SECURE CHANNEL ESTABLISHED"**.
-### 3. Identity Verification (Crucial Step!)
-This is the most critical part of the process and is often ignored. To ensure that an adversary isn't intercepting the communication channel (**Man-in-the-Middle Attack**), follow this verification process immediately after connecting:
- 1. Type the /fingerprint command in the chat bar.
- 2. The app will display your own fingerprint alongside your peer's fingerprint.
- 3. Perform **Out-of-Band Verification**: Compare these strings using a completely different communication channel (e.g., a voice call, or reading it out loud in person). If Alice reads her fingerprint and it perfectly matches what Bob sees on his screen for his peer, the session is 100% secure and authentic. (This functions exactly like the "Safety Number" system in Signal or WhatsApp).
-### 4. During the Active Chat Session
-Once the secure channel is active, it behaves like a standard messaging layout:
- * **Send Messages & Files:** Type text and press Enter to send encrypted messages. To send a file, click the **"Send File"** button and select the document from the dialog box.
- * **Continuous Key Rotation:** Every single message sent uses a brand new encryption key derived through the *Double Ratchet* mechanism—completely automated in the background.
- * **Manual Rekeying:** If your chat session goes on for a long time and you want an extra layer of structural separation, type /rekey to rotate the root keys manually.
- * **Panic Button:** If an emergency arises and you need to clear your footprint instantly, press the **"Panic"** button in the UI or use the Ctrl+Shift+X shortcut. The app will immediately wipe all active cryptographic keys and conversation logs from the RAM, terminating the process automatically within 3 seconds.
+ * **First Run (Create Identity):** A modal dialog window will appear asking to set a local vault password. Confirm the password to initialize and save the identity profile.
+ * **Subsequent Runs (Unlock Identity):** A security prompt will request the configuration password. The application grants a maximum of **3 entry attempts** before enforcing a hard exit lock due to safety tolerances.
+ * Once successfully unlocked, the unique 16-character cryptographic **Fingerprint ID** appears visible on the top right boundary of the chat header.
+### 2. Establishing the Connection: Hosting vs Connecting
+ * **Steps for the Host Node:**
+   1. Click the **"Host Node"** button on the left navigation column.
+   2. The window options freeze inputs, set the main terminal indicator status to STARTING..., generate ephemeral key components, and hook up a *Tor hidden service*.
+   3. If an active Tor loop is located, a .onion string address generates. If a Tor loop is missing, the application defaults to local infrastructure mode and provisions a local network bind string (e.g., 192.168.1.5:9999).
+   4. The network string **automatically copies to the operating system clipboard** and logs to the interactive green *System Log* viewer panel. Share this connectivity metadata string with the targeted connection peer.
+ * **Steps for the Connecting Peer:**
+   1. Click the **"Connect Peer"** option button on the left menu pane.
+   2. An address entry popup box renders on the display layout. Paste the connection metadata string provided by the hosting node and confirm by clicking **"Connect"** or hitting **Enter**.
+ * **Handshake Completion:** The framework processes the socket data streams asynchronously. The interface initializes post-quantum calculations, maps the identity blocks, verifies structural integrity, and locks the state channels. The main dashboard area prints SECURE CHANNEL ESTABLISHED upon successful link generation.
+### 3. Identity Verification (Mandatory Audit)
+To structurally guarantee that an unauthorized network agent is not running a traffic proxy attack configuration (**Man-in-the-Middle Attack**), run this immediate operational check:
+ 1. Focus cursor placement into the main text box field at the bottom section, type /fingerprint, and press **Enter**.
+ 2. The main screen output log surfaces the local fingerprint properties alongside the received identity hash block of the connected peer.
+ 3. Contrast and cross-check these exact character positions with the remote operator through an isolated **Out-of-Band Channel** (e.g., an encrypted voice call, or direct physical reading). If both independent views match accurately, the data pipeline is validated.
+### 4. Interactive UI Controls
+ * **Messaging:** Type your text sequence into the bottom layout bar input zone and execute with **Enter**. Keys cycle automatically for every discrete message interaction.
+ * **Binary File Delivery:** Select the **"Send File"** option widget. Choose a document target via the native system directory manager. The engine maps the raw files into discrete 512KB chunks, pushes them down the ratcheted pipeline, and displays step progress metrics on the receiving screen terminal. Completed transfers append to the system user Downloads directory using the file structure moniker hyperion_.
+ * **Manual Sessional Rekeying:** Execute a /rekey input entry string inside the central terminal text block line to instantly trigger an administrative rotation step across the root key array.
+ * **Emergency Memory Evacuation:** If system compromise occurs, select the red structural **"Panic"** button on the dashboard or invoke the Ctrl+Shift+X keyboard sequence macro. The application memory arrays instantly perform a cryptographic scrub, wipe text widgets, kill running socket threads, write diagnostic status updates to the local console viewport, and shut down the active operating system thread window context cleanly within 3 seconds.
 ## 🛑 Important Limitations
 Before expecting a commercial user experience like WhatsApp or Signal, please review these specific research-oriented design boundaries:
  * **Single Connection Only:** The system only supports 1-on-1 direct peer connections. Simultaneous multi-peer chats or group infrastructures are not supported.
@@ -143,15 +151,15 @@ Contributions are highly welcome. High-priority improvement paths currently incl
  * Migrating data packets from basic string delimiters (||END||) to a structured *binary framing protocol*.
  * Porting core application structures to mobile ecosystems (Android/iOS).
 ## 📚 References & Further Reading
+
 These resources serve as the architectural foundation for Hyperion:
- * NIST FIPS 203 — ML-KEM Standard : Official NIST standardization parameters for CRYSTALS-Kyber.
- * Open Quantum Safe (OQS) Project : Main repository and ecosystem for the underlying liboqs bindings.
- * The Signal Protocol Specifications : The foundational reference documentation for the *Double Ratchet* algorithm.
- * RFC 5869 — HKDF Specification : Standard specifications for HMAC-based Extract-and-Expand Key Derivation Functions.
- * The Tor Project Documentation : Technical setup and rules regarding *Onion Hidden Services*.
- * A Graduate Course in Applied Cryptography : A comprehensive free textbook by Dan Boneh & Victor Shoup detailing cryptographic primitives.
+
+* [NIST FIPS 203 — ML-KEM Standard](https://csrc.nist.gov/pubs/fips/203/ipd)
+* [Open Quantum Safe (OQS) Project](https://openquantumsafe.org/)
+* [The Signal Protocol Specifications](https://signal.org/docs/)
+* [RFC 5869 — HKDF Specification](https://datatracker.ietf.org/doc/html/rfc5869)
+* [The Tor Project Documentation](https://community.torproject.org/onion-services/)
+* [A Graduate Course in Applied Cryptography](https://toc.cryptobook.us/)
 ## 📝 License
 Distributed under the **GNU General Public License v3.0**. See LICENSE for the full text. You can copy, modify, and distribute this software, provided you keep it open-source under the same license.
-```
-
 ```
