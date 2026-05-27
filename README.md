@@ -159,3 +159,5 @@ These resources serve as the architectural foundation for Hyperion:
 * [A Graduate Course in Applied Cryptography](https://toc.cryptobook.us/)
 ## 📝 License
 Distributed under the **GNU General Public License v3.0**. See LICENSE for the full text. You can copy, modify, and distribute this software, provided you keep it open-source under the same license.
+## 📞Hyperion team contact
+[Contact me](mailto:Hyperionteam@proton.me)
